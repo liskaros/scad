@@ -35,7 +35,7 @@ module racing_car(car_color = "red", car_number = "1") {
             racing_car_body();
             front_wing();
             translate([35, 0, 10])
-                spoiler();
+                spoiler(38,4);
             translate([8, 0, 12])
                 cube([5, 3, 6], center=true);
         }
@@ -68,12 +68,12 @@ module racing_car(car_color = "red", car_number = "1") {
         }
 }
 union(){
-    for (i = [0 : 2]) {
+    for (i = [0 : 0.9]) {
         x_pos = (i % 2 == 0) ? -20 : 20;
         y_pos = i * 45;
         
-        translate([x_pos, y_pos-45, 0])
-            racing_car(team_colors[i], driver_numbers[i]);
+        translate([x_pos, y_pos, 0])
+            racing_car(team_colors[i+1], driver_numbers[i+1]);
     }
-     translate([0,0, -6])cube([110,150,0.6],center = true);
+
 }
