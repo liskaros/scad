@@ -67,11 +67,13 @@ module racing_car(car_color = "red", car_number = "1") {
                 axle(track=track);
         }
 }
-
-for (i = [0 : 7]) {
-    x_pos = (i % 2 == 0) ? -20 : 20;
-    y_pos = i * 45;
-    
-    translate([x_pos, y_pos, 0])
-        racing_car(team_colors[i], driver_numbers[i]);
+union(){
+    for (i = [0 : 2]) {
+        x_pos = (i % 2 == 0) ? -20 : 20;
+        y_pos = i * 45;
+        
+        translate([x_pos, y_pos-45, 0])
+            racing_car(team_colors[i], driver_numbers[i]);
+    }
+     translate([0,0, -6])cube([110,150,0.6],center = true);
 }
