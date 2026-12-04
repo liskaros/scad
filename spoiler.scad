@@ -1,8 +1,8 @@
 module spoiler(width=38, height=12) {
-    translate([0, -10, height/2])
-        cube([5, 2, height], center=true);
-    translate([0, 10, height/2])
-        cube([5, 2, height], center=true);
+    translate([0, -10, height/2+0.75])
+        cube([5, 2, height+1.5], center=true);
+    translate([0, 10, height/2+0.75])
+        cube([5, 2, height+1.5], center=true);
 
     translate([-4, 0, height])
         rotate([90, 0, 0])
